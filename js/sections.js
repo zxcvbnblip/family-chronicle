@@ -143,7 +143,7 @@
           <div class="kpi-card">
             <div class="kpi-num">16</div>
             <div class="kpi-label">Поколений (Пок. 0–15)</div>
-            <div class="kpi-sub">От 1998 г. до Макара Теплякова (~1595–1605)</div>
+            <div class="kpi-sub">От поколения 0 до Макара Теплякова (~1595–1605)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-num">~460 лет</div>

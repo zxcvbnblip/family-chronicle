@@ -78,7 +78,7 @@
   }
 
   function getGenBandLabel(g) {
-    if (g === 0) return { short: 'Пок. 0', sub: 'Вы (1998)' };
+    if (g === 0) return { short: 'Пок. 0', sub: 'Вы' };
     if (g === 1) return { short: 'Пок. 1', sub: 'Родители' };
     if (g === 2) return { short: 'Пок. 2', sub: 'Деды и бабушки' };
     if (g === 3) return { short: 'Пок. 3', sub: 'Прадеды' };
