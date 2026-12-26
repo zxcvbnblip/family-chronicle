@@ -17,7 +17,7 @@
       .replace(/"/g, '&quot;');
   }
 
-  let currentView = 'tree1';
+  let currentView = 'tree2';
   let showAllChaptersBelowTree = false;
 
   function safeStorageGet(key) {
@@ -603,7 +603,7 @@
 
     const brand = document.getElementById('brand-home');
     if (brand) {
-      const goHome = function () { switchView('tree1'); };
+      const goHome = function () { switchView('tree2'); };
       brand.addEventListener('click', goHome);
       brand.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -613,8 +613,8 @@
       });
     }
 
-    // Начальный экран: Древо 1 (Прямые предки)
-    switchView('tree1');
+    // Начальный экран: Древо 2 (Вся семья)
+    switchView('tree2');
 
     // Режим «По полочкам» не навязываем — но на узком телефоне пользователь
     // всегда видит чёткую кнопку «📋 По полочкам» прямо над картой.
