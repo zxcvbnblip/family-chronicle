@@ -1,0 +1,1281 @@
+/* ==========================================================================
+   ЭНЦИКЛОПЕДИЧЕСКИЕ РАЗДЕЛЫ: ОТКРЫТИЯ И 24 РОДА, ЗАЛ ВОИНСКОЙ СЛАВЫ,
+   АТЛАС 10 МЕСТ, ПЕРЕПИСИ Д. ЛОБАНОВО, ТАБЛИЦА 22 ЕЛИЗАВЕТ И АККОРДЕОНЫ
+   ========================================================================== */
+.section-hero {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.65rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.75rem;
+}
+
+.section-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.section-hero h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  margin-bottom: 0.5rem;
+}
+
+.section-lead {
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  max-width: 78ch;
+  margin-bottom: 0;
+}
+
+.block-heading {
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  margin: 2rem 0 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.block-heading-sub {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Статистика в цифрах */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+}
+
+.kpi-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+}
+
+.kpi-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--accent);
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 0.25rem;
+}
+
+.kpi-sub {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+/* Четыре сословных мира */
+.worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 1rem;
+}
+
+.world-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--world-accent, var(--accent));
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.world-period {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.world-card h3 {
+  font-size: 1.32rem;
+}
+
+.world-badge {
+  align-self: flex-start;
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 0.22rem 0.6rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--world-accent, var(--accent)) 13%, var(--bg));
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--world-accent, var(--accent)) 35%, transparent);
+}
+
+.world-card p {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* 5 главных открытий и мини-схемы родства */
+.discoveries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.discovery-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.discovery-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 0.65rem;
+}
+
+.discovery-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  min-width: 2.1rem;
+}
+
+.discovery-head h3 {
+  font-size: 1.38rem;
+}
+
+.discovery-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.discovery-text {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.62;
+  margin-bottom: 0.9rem;
+}
+
+/* Мини-схема шагов */
+.mini-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.55rem;
+}
+
+.mini-step {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+}
+
+.mini-step-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.mini-step-text {
+  font-size: 0.82rem;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+
+/* Схема двойного шестиюродного родства (Открытие #2) */
+.dual-scheme {
+  background: var(--bg);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dual-roots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.55rem;
+}
+
+.dual-root-box {
+  background: var(--gold-bg);
+  border: 1.5px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dual-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.65rem;
+}
+
+.dual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dual-node {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.62rem;
+  font-size: 0.8rem;
+}
+
+.dual-bottom {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Витрина 24 родов */
+.families-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.inline-filter-input {
+  flex: 1 1 240px;
+  max-width: 380px;
+  padding: 0.48rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-size: 0.88rem;
+}
+
+.families-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.8rem;
+}
+
+.family-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--fam-color, var(--accent));
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.family-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.family-card h3 {
+  font-size: 1.2rem;
+}
+
+.family-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.family-meta {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.family-note {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  margin: 0.1rem 0 0.4rem;
+}
+
+.family-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.collateral-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.65rem;
+}
+
+.collateral-chip-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.78rem;
+  font-size: 0.83rem;
+}
+
+.collateral-chip-card.is-hyp {
+  border-style: dashed;
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+}
+
+/* ==========================================================================
+   ЗАЛ ВОИНСКОЙ СЛАВЫ И СТРАНИЦА ПАМЯТИ (1658–1945)
+   ========================================================================== */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.75rem;
+}
+
+.timeline-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.timeline-year {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.timeline-era {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.timeline-person {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+
+.timeline-detail {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+/* Музейные документальные карточки ЦАМО */
+.hero-dossier {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.5rem;
+}
+
+.hero-dossier-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.hero-dossier-head h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+}
+
+.hero-dossier-sub {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  margin-top: 0.2rem;
+}
+
+/* Архивный бланк ЦАМО */
+.archival-blank {
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.archival-blank-head {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.blank-table {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) 1fr;
+  gap: 0.42rem 0.85rem;
+  font-size: 0.86rem;
+}
+
+.blank-k {
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.blank-v {
+  color: var(--ink);
+}
+
+.route-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+}
+
+.route-step {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+}
+
+.route-step-date {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.route-step-title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin: 0.1rem 0 0.35rem;
+}
+
+.route-step p {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Наградные листы (дословные цитаты) */
+.award-card {
+  background: var(--bg);
+  border: 1px solid var(--gold-border);
+  border-left: 5px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.15rem;
+  margin-bottom: 0.9rem;
+}
+
+.award-title {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.award-meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 0.2rem 0 0.55rem;
+}
+
+.award-quote {
+  margin: 0.55rem 0;
+  padding: 0.8rem 1rem;
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-display);
+  font-size: 1.13rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.award-note {
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  margin: 0.45rem 0 0;
+}
+
+/* Карточки других воинов, ПМВ и репрессированных */
+.cards-2col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 0.85rem;
+}
+
+.info-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.info-card p, .info-card li {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.info-card ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.remembrance-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid var(--ink-muted);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.15rem;
+}
+
+/* ==========================================================================
+   АТЛАС 10 МЕСТ, ПЕРЕПИСИ Д. ЛОБАНОВО, РЕЕСТР 22 ЕЛИЗАВЕТ И АККОРДЕОНЫ
+   ========================================================================== */
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 0.95rem;
+}
+
+.place-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.15rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.place-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.place-card h3 {
+  font-size: 1.28rem;
+}
+
+.place-parish {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.admin-chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.2rem 0;
+}
+
+.admin-step {
+  font-size: 0.73rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.surname-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.surname-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+/* Переписи д. Лобаново (ARIA tabs) */
+.census-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem;
+  margin-top: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.census-tablist {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.census-tab {
+  position: relative;
+  flex: none;
+  padding: 0.42rem 0.82rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.census-tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.census-panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.census-source {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.census-entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.55rem;
+}
+
+.census-entry {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.78rem;
+  font-size: 0.83rem;
+}
+
+.census-entry.is-hl {
+  background: var(--gold-bg);
+  border-color: var(--gold-border);
+}
+
+.census-entry-title {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+/* Активные гипотезы */
+.hyp-card {
+  background: var(--warn-bg);
+  border: 1.5px dashed var(--warn-border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.hyp-card h3 {
+  font-size: 1.2rem;
+}
+
+.hyp-card p {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   АДАПТИВНАЯ ТАБЛИЦА 22 ЕЛИЗАВЕТ (Modern Web Guidance: @container stacked cards)
+   ========================================================================== */
+.table-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(580px, 78vh);
+  container-type: inline-size;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.elizaveta-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.86rem;
+  --label-2: "Дата рождения";
+  --label-3: "Отец";
+  --label-4: "Мать";
+  --label-5: "Первоисточник";
+}
+
+.elizaveta-table caption {
+  text-align: left;
+  padding: 0.7rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.elizaveta-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.elizaveta-table thead th {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.elizaveta-table tbody th,
+.elizaveta-table tbody td {
+  padding: 0.62rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.elizaveta-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--bg-elevated);
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.elizaveta-table tbody tr:hover th,
+.elizaveta-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--bg-subtle) 50%, var(--bg-elevated));
+}
+
+.scan-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.62rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.scan-link-btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@container (width < 680px) {
+  .elizaveta-table,
+  .elizaveta-table caption,
+  .elizaveta-table thead,
+  .elizaveta-table tbody,
+  .elizaveta-table tr,
+  .elizaveta-table th,
+  .elizaveta-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .elizaveta-table thead {
+    display: none;
+  }
+
+  .elizaveta-table tbody {
+    padding: 0.55rem;
+  }
+
+  .elizaveta-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-elevated);
+  }
+
+  .elizaveta-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .elizaveta-table tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+
+  .elizaveta-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .elizaveta-table td:nth-child(2)::before { content: var(--label-2); font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); }
+  .elizaveta-table td:nth-child(3)::before { content: var(--label-3); font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); }
+  .elizaveta-table td:nth-child(4)::before { content: var(--label-4); font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); }
+  .elizaveta-table td:nth-child(5)::before { content: var(--label-5); font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); }
+}
+
+/* ==========================================================================
+   НАТИВНЫЕ АККОРДЕОНЫ (<details> / <summary> ПО MODERN WEB GUIDANCE)
+   Без заголовков внутри <summary>, анимированный маркер ::before
+   ========================================================================== */
+.heritage-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.heritage-accordion details {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.heritage-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.05rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink);
+  cursor: pointer;
+  background: var(--bg);
+}
+
+.heritage-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.heritage-accordion summary::before {
+  content: "";
+  inline-size: 0.62rem;
+  block-size: 0.62rem;
+  flex-shrink: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.heritage-accordion details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.heritage-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.heritage-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heritage-accordion details::details-content {
+    transition: block-size 0.28s ease, content-visibility 0.28s allow-discrete;
+  }
+}
+
+.accordion-body {
+  padding: 0.85rem 1.1rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+}
+
+.accordion-body ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.blacklist-item {
+  padding: 0.55rem 0.7rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.45rem;
+}
+
+.blacklist-item:last-child {
+  margin-bottom: 0;
+}
+
+.blacklist-name {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+
+/* ==========================================================================
+   ПУТЕВОДИТЕЛЬ И ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ НИЖЕ ДРЕВА (#tree-below-overview)
+   Находится в обычном HTML-потоке ВНЕ #tree-stage (0 байт лишней GPU VRAM!)
+   ========================================================================== */
+.tree-below-overview {
+  padding-top: 1.65rem;
+  padding-bottom: 2.5rem;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
+.below-banner {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.below-banner-text {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.below-banner-title {
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+  margin: 0.15rem 0 0.35rem;
+}
+
+.below-banner-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.below-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.branch-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 0.95rem;
+  margin-top: 0.85rem;
+}
+
+.branch-guide-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--branch-accent, var(--accent));
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.branch-guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.branch-guide-head h3 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.branch-guide-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.branch-guide-clans {
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.branch-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.branch-roster-details {
+  margin-top: 0.3rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.45rem;
+}
+
+.branch-roster-details > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0;
+}
+
+.branch-roster-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.branch-roster-details > summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.branch-roster-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.branch-roster-list {
+  margin-top: 0.5rem;
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-right: 0.2rem;
+}
+
+.branch-roster-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.branch-roster-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.branch-roster-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.branch-roster-meta {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+.branch-roster-btns {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.audit-findings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0.9rem;
+  margin-top: 0.85rem;
+}
+
+.audit-finding-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.audit-finding-card h3 {
+  font-size: 1.08rem;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.audit-finding-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.chapters-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0.95rem;
+  margin-top: 0.85rem;
+}
+
+.chapter-preview-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.chapter-preview-card h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.chapter-preview-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.chapter-preview-card .chapter-actions {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+@media (max-width: 760px) {
+  .section-hero {
+    padding: 1.15rem 1rem;
+  }
+
+  .blank-table {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .blank-k {
+    margin-top: 0.4rem;
+  }
+
+  .hero-dossier {
+    padding: 1rem;
+  }
+
+  .below-banner {
+    padding: 1rem;
+  }
+
+  .below-banner-actions .btn {
+    width: 100%;
+  }
+
+  .branch-roster-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

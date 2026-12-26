@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('heritage-color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Летопись рода — Семейная энциклопедия (XVI–XXI вв.)</title>
+  <meta name="description" content="Интерактивное родословное древо и семейная энциклопедия за 16 поколений (XVI–XXI вв., 25 родов): Богдановы, Хабаровы, Баевы, Неклюдовы, Оверины (Тепляковы), Дудины, Тугулевы, Федосеевы, Никишкины, Замараевы, Суворовы, Ведерниковы, Бочкарёвы, Сыропетовы, Смородины, Винокуровы, Овчинниковы, Гребенщиковы, Пестеревы, Паутовы, Сутягины, Шадрины, Глуховы, Севрюгины, Староверовы, Маргасовы. Ижевск, Можга, Сарапульский уезд (Данилово, Медвежья, Атабаево, Сабанчино, Ильдибаево, Кигбаево), с. Бемыж, Русский Север (Лобаново, Шолга).">
+  <meta name="keywords" content="родословная, семейное древо, генеалогия, летопись рода, Богдановы, Хабаровы, Баевы, Неклюдовы, Оверины, Тепляковы, Дудины, Тугулевы, Федосеевы, Никишкины, Замараевы, Суворовы, Ведерниковы, Бочкарёвы, Сыропетовы, Смородины, Винокуровы, Овчинниковы, Гребенщиковы, Пестеревы, Паутовы, Сутягины, Шадрины, Глуховы, Севрюгины, Староверовы, Маргасовы, Данилово, Медвежья, Атабаево, Сабанчино, Ильдибаево, Кигбаево, Бемыж, Лобаново, Шолга, Сарапульский уезд, Ижевск, Можга">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Летопись рода — 16 поколений и 25 родов (XVI–XXI вв.)">
+  <meta property="og:description" content="Интерактивное родословное древо и семейная энциклопедия за 16 поколений (XVI–XXI вв., 25 родов): Богдановы, Хабаровы, Баевы, Неклюдовы, Оверины (Тепляковы), Дудины, Тугулевы, Федосеевы, Никишкины, Замараевы, Суворовы, Ведерниковы, Бочкарёвы, Сыропетовы, Смородины, Винокуровы, Овчинниковы, Гребенщиковы, Пестеревы, Паутовы, Сутягины, Шадрины, Глуховы, Севрюгины, Староверовы, Маргасовы. Ижевск, Можга, Сарапульский уезд (Данилово, Медвежья, Атабаево, Сабанчино, Ильдибаево, Кигбаево), с. Бемыж, Русский Север (Лобаново, Шолга).">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Летопись рода — 16 поколений и 25 родов (XVI–XXI вв.)">
+  <meta name="twitter:description" content="Интерактивное родословное древо и семейная энциклопедия за 16 поколений (XVI–XXI вв., 25 родов): Богдановы, Хабаровы, Баевы, Неклюдовы, Оверины (Тепляковы), Дудины, Тугулевы, Федосеевы, Никишкины, Замараевы, Суворовы, Ведерниковы, Бочкарёвы, Сыропетовы, Смородины, Винокуровы, Овчинниковы, Гребенщиковы, Пестеревы, Паутовы, Сутягины, Шадрины, Глуховы, Севрюгины, Староверовы, Маргасовы. Ижевск, Можга, Сарапульский уезд (Данилово, Медвежья, Атабаево, Сабанчино, Ильдибаево, Кигбаево), с. Бемыж, Русский Север (Лобаново, Шолга).">
+  <link rel="canonical" href="https://wiwke13.github.io/family-chronicle/">
+  <meta property="og:url" content="https://wiwke13.github.io/family-chronicle/">
+  <meta property="og:image" content="https://wiwke13.github.io/family-chronicle/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://wiwke13.github.io/family-chronicle/og-image.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Летопись рода — Семейная энциклопедия (XVI–XXI вв.)", "description": "Интерактивное родословное древо и семейная энциклопедия за 16 поколений (XVI–XXI вв., 25 родов): Богдановы, Хабаровы, Баевы, Неклюдовы, Оверины (Тепляковы), Дудины, Тугулевы, Федосеевы, Никишкины, Замараевы, Суворовы, Ведерниковы, Бочкарёвы, Сыропетовы, Смородины, Винокуровы, Овчинниковы, Гребенщиковы, Пестеревы, Паутовы, Сутягины, Шадрины, Глуховы, Севрюгины, Староверовы, Маргасовы. Ижевск, Можга, Сарапульский уезд (Данилово, Медвежья, Атабаево, Сабанчино, Ильдибаево, Кигбаево), с. Бемыж, Русский Север (Лобаново, Шолга).", "inLanguage": "ru", "url": "https://wiwke13.github.io/family-chronicle/"}</script>
+  <meta name="theme-color" content="#f5efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23221c16'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23d4a44a' stroke-width='2'/%3E%3Cpath d='M32 13v38M32 28c-8-1-13-6-15-12M32 28c8-1 13-6 15-12M32 39c-9-1-15-5-18-11M32 39c9-1 15-5 18-11' stroke='%23d4a44a' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='13' r='3' fill='%23f5efe4'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css?v=19ed46a3">
+  <link rel="stylesheet" href="css/base.css?v=b2ed413c">
+  <link rel="stylesheet" href="css/tree.css?v=27118172">
+  <link rel="stylesheet" href="css/sections.css?v=2d3cf294">
+  <link rel="stylesheet" href="css/compare.css?v=3f3e5b9b">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <!-- ИНФО-ПОЛОСА ОБНОВЛЕНИЯ -->
+  <div class="compare-banner" role="region" aria-label="Статус семейной летописи">
+    <div>
+      <strong>Семейная летопись</strong> — обновлено 26.12.2026 • 16 поколений • 25 родов • архивные документы и семейные истории
+    </div>
+    <div class="compare-banner-actions">
+      <button type="button" class="compare-pill-link" id="banner-open-compare">🔍 Достоверность и аудит</button>
+    </div>
+  </div>
+
+  <!-- АДАПТИВНАЯ ШАПКА -->
+  <header class="site-header" id="site-header">
+    <div class="header-top">
+      <div class="brand" role="button" tabindex="0" id="brand-home" title="На главную (Древо 1)">
+        <svg class="brand-crest" viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="10" fill="var(--crest-bg)" stroke="var(--gold)" stroke-width="1.6"/>
+          <path d="M22 9v26M22 19c-5.5-.8-9-4.2-10.5-8.5M22 19c5.5-.8 9-4.2 10.5-8.5M22 27c-6.5-.8-10.5-3.8-12.5-7.8M22 27c6.5-.8 10.5-3.8 12.5-7.8" stroke="var(--gold)" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+          <circle cx="22" cy="9" r="2.2" fill="var(--crest-dot)"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Летопись рода</span>
+          <span class="brand-sub">XVI–XXI вв. • 16 поколений • 25 родов</span>
+        </div>
+      </div>
+
+      <div class="search-wrap" id="search-wrap">
+        <label class="sr-only" for="global-search">Поиск по ФИО, девичьей фамилии, деревне, году или полку</label>
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="global-search"
+            class="search-input"
+            placeholder="Найти предка, село, год, полк…"
+            autocomplete="off"
+            aria-expanded="false"
+            aria-controls="search-results"
+          >
+          <button type="button" class="search-clear" id="search-clear" hidden aria-label="Очистить поиск">×</button>
+        </div>
+        <div class="search-dropdown" id="search-results" hidden role="region" aria-label="Результаты поиска"></div>
+      </div>
+
+      <div class="header-actions">
+        <!-- ОТДЕЛЬНАЯ КНОПКА «ВСЕ НЕПОДТВЕРЖДЁННЫЕ» -->
+        <button type="button" class="unconfirmed-open-btn" data-unconfirmed-btn="1" id="header-unconfirmed-btn" title="Открыть всех неподтверждённых родственников (кандидаты, ветка FS, семейные и ВГД-записи)">
+          <span aria-hidden="true">⚠</span>
+          <span>Неподтверждённые</span>
+          <span class="unconfirmed-count-badge">51</span>
+        </button>
+        <button type="button" class="icon-btn relatives-header-btn" id="header-relatives-btn" aria-label="Открыть меню выбора родственников" title="Выбрать любого родственника по ветвям и поколениям">
+          <span aria-hidden="true">👥</span>
+          <span class="relatives-btn-label">Родственники</span>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Переключить светлую или тёмную тему" title="Сменить оформление (пергамент / тёмный орех)">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+          <span class="theme-label">Тема</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Разделы семейной энциклопедии">
+      <div class="nav-scroller" id="nav-scroller">
+        <button type="button" class="nav-link" data-view="tree1" aria-current="page">
+          <span class="nav-ico" aria-hidden="true">🌳</span>
+          <span>Древо 1: Предки</span>
+        </button>
+        <button type="button" class="nav-link" data-view="tree2">
+          <span class="nav-ico" aria-hidden="true">🌿</span>
+          <span>Древо 2: Вся семья</span>
+        </button>
+        <button type="button" class="nav-link" data-view="discoveries">
+          <span class="nav-ico" aria-hidden="true">📜</span>
+          <span>Открытия и 25 родов</span>
+        </button>
+        <button type="button" class="nav-link" data-view="military">
+          <span class="nav-ico" aria-hidden="true">★</span>
+          <span>Воинская слава</span>
+        </button>
+        <button type="button" class="nav-link" data-view="atlas">
+          <span class="nav-ico" aria-hidden="true">🗺</span>
+          <span>Атлас и гипотезы</span>
+        </button>
+        <button type="button" class="nav-link" data-view="compare">
+          <span class="nav-ico" aria-hidden="true">🔍</span>
+          <span>Сверка и аудит</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <!-- РАЗДЕЛ 1 И 2: ДРЕВО 1 И ДРЕВО 2 -->
+    <section class="view-panel" id="view-tree" aria-label="Интерактивное родословное древо">
+      <div class="tree-toolbar" id="tree-toolbar">
+        <div class="tree-toolbar-row">
+          <div class="tree-heading-group">
+            <h1 class="tree-view-title" id="tree-view-title">Древо 1: Прямые предки</h1>
+            <p class="tree-view-subtitle" id="tree-view-subtitle">Исключительно доказанные прямые предки (Поколения 0–15)</p>
+          </div>
+
+          <div class="tree-mode-controls">
+            <button type="button" class="unconfirmed-open-btn" data-unconfirmed-btn="1" id="toolbar-unconfirmed-btn" title="Открыть отдельный список всех неподтверждённых родственников и показать их на Древе 2">
+              <span aria-hidden="true">⚠</span>
+              <span>Все неподтверждённые</span>
+              <span class="unconfirmed-count-badge">51</span>
+            </button>
+
+            <button type="button" class="relatives-menu-btn" id="relatives-menu-btn" title="Открыть удобное меню выбора родственников по родовым ветвям и поколениям">
+              <span aria-hidden="true">👥</span>
+              <span>Выбрать родственника</span>
+            </button>
+
+            <div class="segmented" role="tablist" aria-label="Режим отображения древа">
+              <button type="button" role="tab" class="seg-btn" id="mode-canvas-btn" data-tree-mode="canvas" aria-selected="true">
+                🗺 Карта
+              </button>
+              <button type="button" role="tab" class="seg-btn" id="mode-shelf-btn" data-tree-mode="shelf" aria-selected="false">
+                📋 По полочкам
+              </button>
+            </div>
+
+            <button type="button" class="candidate-toggle" id="candidate-toggle" aria-pressed="false" hidden title="Показать или скрыть архивных кандидатов и гипотезы на проверке без сдвига остальных карточек">
+              <span class="cand-dot" aria-hidden="true">⚠</span>
+              <span>Кандидаты «Не факт»</span>
+              <span class="cand-state" id="candidate-toggle-state">выкл</span>
+            </button>
+
+            <button type="button" class="external-toggle" id="external-toggle" aria-pressed="false" hidden title="Показать или скрыть ветку из чужого дерева OlenaKaidalova на FamilySearch (0 источников) без сдвига остальных карточек">
+              <span class="ext-dot" aria-hidden="true">🟣</span>
+              <span>Ветка OlenaKaidalova (FS)</span>
+              <span class="ext-state" id="external-toggle-state">выкл</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sector-chips-bar" id="sector-chips-bar" aria-label="Переход к родовой ветви"></div>
+      </div>
+
+      <div class="tree-canvas-shell" id="tree-canvas-shell">
+        <div class="spotlight-bar" id="spotlight-bar">
+          <div class="spotlight-hint" id="sb-hint">💡 Задержите курсор на карточке (или нажмите <strong>🔍</strong>), чтобы подсветить семью. Клик по карточке открывает Досье, двойной клик по фону приближает.</div>
+          <div class="sb-main" id="sb-main" hidden>
+            <div class="sb-title">
+              <strong id="sb-name"></strong>
+              <span class="sb-sub" id="sb-sub"></span>
+            </div>
+            <div class="sb-chips" id="sb-chips"></div>
+          </div>
+          <div class="sb-actions" id="sb-actions" hidden>
+            <button type="button" class="sb-btn" id="sb-zoom-focus" hidden>🎯 Приблизить</button>
+            <button type="button" class="sb-btn primary" id="sb-open-dossier">📄 Досье</button>
+            <button type="button" class="sb-btn" id="sb-clear-spot">✕ Сбросить</button>
+          </div>
+        </div>
+
+        <div class="tree-workspace">
+          <div class="pinned-ruler" id="pinned-ruler" aria-hidden="true"></div>
+          <div class="tree-viewport" id="tree-viewport" tabindex="0" aria-label="Поле родословного древа — перетаскивайте мышью или пальцем, масштабируйте колёсиком или двумя пальцами">
+            <div class="tree-stage" id="tree-stage">
+              <div class="tree-bands-layer" id="tree-bands-layer" aria-hidden="true"></div>
+              <svg class="tree-edges-svg" id="tree-edges-svg" aria-hidden="true"></svg>
+              <div class="spotlight-scrim" id="spotlight-scrim" aria-hidden="true"></div>
+              <svg class="tree-edges-spotlight-svg" id="tree-edges-spotlight-svg" aria-hidden="true"></svg>
+              <div class="tree-nodes-layer" id="tree-nodes-layer"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-controls" aria-label="Управление масштабом карты">
+          <button type="button" class="ctrl-btn" id="zoom-in-btn" aria-label="Приблизить" title="Приблизить (+)">+</button>
+          <button type="button" class="ctrl-btn" id="zoom-out-btn" aria-label="Отдалить" title="Отдалить (−)">−</button>
+          <span class="ctrl-zoom-readout" id="zoom-readout" aria-live="polite">100%</span>
+          <button type="button" class="ctrl-btn ctrl-wide" id="focus-root-btn" title="Вернуться к Артёму (Поколение 0)">🎯 К началу</button>
+          <button type="button" class="ctrl-btn ctrl-wide" id="fit-all-btn" title="Вместить всё древо на экран">🗺 Вместить</button>
+          <button type="button" class="ctrl-btn" id="fullscreen-btn" aria-label="На весь экран" title="Развернуть на весь экран">⛶</button>
+        </div>
+
+        <details class="canvas-legend" id="canvas-legend">
+          <summary>Легенда карты</summary>
+          <div class="legend-body">
+            <div class="legend-item"><span class="lg-swatch lg-confirmed"></span><span>Первичный документ (МК / ЦАМО / РГАДА)</span></div>
+            <div class="legend-item"><span class="lg-swatch lg-vgd"></span><span>Архивная роспись ревизий (ВГД / РГАДА)</span></div>
+            <div class="legend-item"><span class="lg-swatch lg-family"></span><span>Семейный архив</span></div>
+            <div class="legend-item"><span class="lg-swatch lg-gold"></span><span>Золотая рамка: общие предки 2 ветвей (Пок. 11)</span></div>
+            <div class="legend-item"><span class="lg-swatch lg-cand"></span><span>Пунктир «⚠ Не факт»: кандидат на проверке</span></div>
+            <div class="legend-item"><span class="lg-swatch lg-external"></span><span>Фиолетовый «🟣 Ветка FS»: дерево OlenaKaidalova (0 источников)</span></div>
+            <div class="legend-item"><span class="lg-line lg-dashed"></span><span>Пунктир: биол. отец (сем. данные) / гипотеза</span></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="tree-shelf-view" id="tree-shelf-view" hidden></div>
+      <div class="tree-below-overview content-section" id="tree-below-overview" aria-label="Путеводитель по родовым ветвям, список родственников и обзор разделов летописи"></div>
+    </section>
+
+    <section class="view-panel content-section" id="view-discoveries" hidden aria-label="Открытия и 25 родов семьи"></section>
+    <section class="view-panel content-section" id="view-military" hidden aria-label="Зал воинской славы и страница памяти"></section>
+    <section class="view-panel content-section" id="view-atlas" hidden aria-label="Атлас 10 родовых мест и гипотезы на проверке"></section>
+
+    <!-- НОВЫЙ РАЗДЕЛ 6: СВЕРКА, АУДИТ И СРАВНЕНИЕ БЫЛО / СТАЛО -->
+    <section class="view-panel content-section" id="view-compare" hidden aria-label="Сверка базы, аудит GPS и сравнение Было / Стало"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-title">Семейная энциклопедия и летопись рода (XVI–XXI вв.)</p>
+      <p class="footer-meta">Обновлено 26.12.2026 • Постоянная ссылка для семьи и потомков • Пополняется по мере архивных находок</p>
+    </div>
+  </footer>
+
+  <!-- ДОСЬЕ ЧЕЛОВЕКА -->
+  <dialog id="dossier-dialog" class="dossier-dialog" closedby="any" aria-labelledby="dossier-title">
+    <div class="dossier-sheet" id="dossier-sheet">
+      <div class="dossier-grabber" aria-hidden="true"></div>
+      <div class="dossier-header">
+        <div class="dossier-header-meta" id="dossier-header-meta"></div>
+        <button type="button" class="dossier-close" id="dossier-close" aria-label="Закрыть досье">✕</button>
+      </div>
+      <div class="dossier-body" id="dossier-body"></div>
+      <div class="dossier-footer" id="dossier-footer"></div>
+    </div>
+  </dialog>
+
+  <!-- КАТАЛОГ РОДСТВЕННИКОВ -->
+  <dialog id="relatives-picker-dialog" class="dossier-dialog picker-dialog" closedby="any" aria-labelledby="picker-title">
+    <div class="dossier-sheet picker-sheet">
+      <div class="dossier-grabber" aria-hidden="true"></div>
+      <div class="dossier-header picker-header">
+        <div>
+          <h1 class="picker-title" id="picker-title">Каталог и выбор родственников</h1>
+          <p class="picker-subtitle" id="picker-subtitle">Выберите человека по ветви, поколению или поиску — нажмите «📍 На карте» или «📄 Досье»</p>
+        </div>
+        <button type="button" class="dossier-close" id="picker-close" aria-label="Закрыть каталог родственников">✕</button>
+      </div>
+      <div class="picker-toolbar">
+        <div class="picker-search-row">
+          <label class="sr-only" for="picker-filter-input">Быстрый фильтр родственников</label>
+          <input type="text" inputmode="search" id="picker-filter-input" class="inline-filter-input picker-search-input" placeholder="Быстрый фильтр по ФИО, девичьей фамилии, селу, году или полку…" autocomplete="off" autofocus>
+          <button type="button" class="btn picker-clear-btn" id="picker-filter-clear" hidden>Сбросить</button>
+        </div>
+        <div class="picker-cat-bar" id="picker-cat-bar" role="region" aria-label="Фильтр по родовой ветви и категории"></div>
+      </div>
+      <div class="dossier-body picker-body" id="picker-body"></div>
+    </div>
+  </dialog>
+
+  <!-- НОВОЕ ОТДЕЛЬНОЕ ОКНО: ВСЕ НЕПОДТВЕРЖДЁННЫЕ РОДСТВЕННИКИ -->
+  <dialog id="unconfirmed-dialog" class="dossier-dialog picker-dialog unconfirmed-dialog" closedby="any" aria-labelledby="unconfirmed-title">
+    <div class="dossier-sheet picker-sheet">
+      <div class="dossier-grabber" aria-hidden="true"></div>
+      <div class="dossier-header picker-header">
+        <div>
+          <h1 class="picker-title" id="unconfirmed-title">Все неподтверждённые родственники</h1>
+          <p class="picker-subtitle">Кандидаты «Не факт», ветка OlenaKaidalova (FS), а также записи без первичного скана (<code>family</code> / <code>vgd</code>)</p>
+        </div>
+        <button type="button" class="dossier-close" id="unconfirmed-close" aria-label="Закрыть список неподтверждённых">✕</button>
+      </div>
+      <div class="picker-toolbar">
+        <div class="unconfirmed-summary-bar" id="unconfirmed-summary"></div>
+        <div class="picker-search-row">
+          <label class="sr-only" for="unconfirmed-filter-input">Поиск по неподтверждённым</label>
+          <input type="text" inputmode="search" id="unconfirmed-filter-input" class="inline-filter-input picker-search-input" placeholder="Фильтр по ФИО, ID, селу, причине гипотезы…" autocomplete="off">
+          <button type="button" class="btn picker-clear-btn" id="unconfirmed-filter-clear" hidden>Сбросить</button>
+        </div>
+        <div class="cmp-filter-bar" id="unconfirmed-chips" role="region" aria-label="Фильтр по GPS-статусу"></div>
+      </div>
+      <div class="dossier-body picker-body" id="unconfirmed-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Скрипты (общая база + новый модуль сверки) -->
+  <script defer src="js/data-direct.js?v=710ca3af"></script>
+  <script defer src="js/data-extended.js?v=c55b02a8"></script>
+  <script defer src="js/data-encyclopedia.js?v=11134d98"></script>
+  <script defer src="js/data-index.js?v=8bbf7259"></script>
+  <script defer src="js/dossier.js?v=a7a355a8"></script>
+  <script defer src="js/tree-layout.js?v=b19c4157"></script>
+  <script defer src="js/tree-renderer.js?v=73ba92ba"></script>
+  <script defer src="js/sections.js?v=099b21c0"></script>
+  <script defer src="js/app.js?v=39a9671d"></script>
+  <script defer src="js/compare-audit.js?v=8805b5b6"></script>
+</body>
+</html>

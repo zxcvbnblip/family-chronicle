@@ -1,0 +1,207 @@
+/* ==========================================================================
+   ДИЗАЙН-СИСТЕМА «HERITAGE ATLAS» — ТОКЕНЫ (ПЕРГАМЕНТ / ТЁМНЫЙ ОРЕХ)
+   Поддержка системной схемы, ручного переключения и WebView без падений.
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  /* Типографика */
+  --font-display: "Cormorant Garamond", Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Светлая тема по умолчанию («Тёплый пергамент») */
+  --bg: #f5efe4;
+  --bg-elevated: #fffdf8;
+  --bg-subtle: #ebe1d0;
+  --bg-canvas: #f2eadc;
+  --scrim-bg: rgba(242, 234, 220, 0.66);
+  --bg-band-alt: rgba(130, 102, 68, 0.055);
+  --ink: #221c16;
+  --ink-secondary: #43392f;
+  --ink-muted: #685b4d;
+  --border: #d9cbb6;
+  --border-strong: #bca88d;
+  --shadow-sm: 0 2px 8px rgba(34, 28, 22, 0.06);
+  --shadow-md: 0 8px 24px rgba(34, 28, 22, 0.11);
+  --shadow-lg: 0 18px 48px rgba(24, 18, 12, 0.22);
+
+  /* Акценты */
+  --accent: #8c3048;
+  --accent-soft: rgba(140, 48, 72, 0.11);
+  --accent-ink: #fffdf8;
+  --gold: #b48224;
+  --gold-bright: #d4a13e;
+  --gold-bg: #fbf2dd;
+  --gold-border: #cfa042;
+  --crest-bg: #221c16;
+  --crest-dot: #f5efe4;
+
+  /* Статусы достоверности */
+  --ok: #23684a;
+  --ok-bg: #e7f4ed;
+  --ok-border: #9bd0b7;
+
+  --vgd: #35587c;
+  --vgd-bg: #eaf1f8;
+  --vgd-border: #a6c0db;
+
+  --fam: #7a5733;
+  --fam-bg: #f5ece0;
+  --fam-border: #d4bc9d;
+
+  --gap: #6f6458;
+  --gap-bg: #f0ebe3;
+  --gap-border: #bdb3a6;
+
+  --warn: #b55b0e;
+  --warn-bg: #fff4e5;
+  --warn-border: #e39a4b;
+
+  --ext: #6d28d9;
+  --ext-bg: #f3e8ff;
+  --ext-border: #a78bfa;
+
+  /* 7 цветовых секторов */
+  --sector-bogdanov: #2f5d8c;
+  --sector-khabarov: #b85d3b;
+  --sector-neklyudov: #8c3048;
+  --sector-dudin: #6b467a;
+  --sector-overin: #2e6f56;
+  --sector-tugulev: #9c6b22;
+  --sector-baev: #2c6e7f;
+
+  /* Размеры и радиусы */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --header-h: 108px;
+}
+
+/* Привязка CSS color-scheme к <meta name="color-scheme"> */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Тёмная тема («Глубокий тёмный орех») — при системном dark или явном выборе */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141210;
+    --bg-elevated: #1e1a16;
+    --bg-subtle: #28231d;
+    --bg-canvas: #171411;
+    --scrim-bg: rgba(18, 15, 13, 0.58);
+    --bg-band-alt: rgba(255, 232, 198, 0.032);
+    --ink: #f1e9dc;
+    --ink-secondary: #d4c8b8;
+    --ink-muted: #a69988;
+    --border: #3a332a;
+    --border-strong: #544a3d;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.65);
+
+    --accent: #d9738d;
+    --accent-soft: rgba(217, 115, 141, 0.16);
+    --accent-ink: #1a1214;
+    --gold: #dfb052;
+    --gold-bright: #f0c76e;
+    --gold-bg: #2d2312;
+    --gold-border: #a87e2d;
+    --crest-bg: #262019;
+    --crest-dot: #f5efe4;
+
+    --ok: #68c99d;
+    --ok-bg: #152b21;
+    --ok-border: #2e664d;
+
+    --vgd: #86b4e0;
+    --vgd-bg: #182534;
+    --vgd-border: #38587a;
+
+    --fam: #d7ad7d;
+    --fam-bg: #2a2117;
+    --fam-border: #5c462e;
+
+    --gap: #afa496;
+    --gap-bg: #23201c;
+    --gap-border: #4a433b;
+
+    --warn: #f0a44d;
+    --warn-bg: #2f2010;
+    --warn-border: #9a5d1c;
+
+    --ext: #c4b5fd;
+    --ext-bg: #271c3d;
+    --ext-border: #7c3aed;
+
+    --sector-bogdanov: #5b93cc;
+    --sector-khabarov: #e08360;
+    --sector-neklyudov: #d46b85;
+    --sector-dudin: #ae81c2;
+    --sector-overin: #59b390;
+    --sector-tugulev: #daa34c;
+    --sector-baev: #59afc4;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141210;
+  --bg-elevated: #1e1a16;
+  --bg-subtle: #28231d;
+  --bg-canvas: #171411;
+  --scrim-bg: rgba(18, 15, 13, 0.58);
+  --bg-band-alt: rgba(255, 232, 198, 0.032);
+  --ink: #f1e9dc;
+  --ink-secondary: #d4c8b8;
+  --ink-muted: #a69988;
+  --border: #3a332a;
+  --border-strong: #544a3d;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.65);
+
+  --accent: #d9738d;
+  --accent-soft: rgba(217, 115, 141, 0.16);
+  --accent-ink: #1a1214;
+  --gold: #dfb052;
+  --gold-bright: #f0c76e;
+  --gold-bg: #2d2312;
+  --gold-border: #a87e2d;
+  --crest-bg: #262019;
+  --crest-dot: #f5efe4;
+
+  --ok: #68c99d;
+  --ok-bg: #152b21;
+  --ok-border: #2e664d;
+
+  --vgd: #86b4e0;
+  --vgd-bg: #182534;
+  --vgd-border: #38587a;
+
+  --fam: #d7ad7d;
+  --fam-bg: #2a2117;
+  --fam-border: #5c462e;
+
+  --gap: #afa496;
+  --gap-bg: #23201c;
+  --gap-border: #4a433b;
+
+  --warn: #f0a44d;
+  --warn-bg: #2f2010;
+  --warn-border: #9a5d1c;
+
+  --ext: #c4b5fd;
+  --ext-bg: #271c3d;
+  --ext-border: #7c3aed;
+
+  --sector-bogdanov: #5b93cc;
+  --sector-khabarov: #e08360;
+  --sector-neklyudov: #d46b85;
+  --sector-dudin: #ae81c2;
+  --sector-overin: #59b390;
+  --sector-tugulev: #daa34c;
+  --sector-baev: #59afc4;
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wiwke13.github.io/family-chronicle/sitemap.xml

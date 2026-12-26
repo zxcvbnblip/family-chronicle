@@ -1,0 +1,300 @@
+/* Стили для сравнительной версии (family-chronicle-compare.html) */
+/* Использует токены темы из css/tokens.css */
+
+.compare-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--gold) 12%, var(--surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.compare-banner strong {
+  color: var(--ink);
+}
+.compare-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.compare-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.compare-pill-link:hover {
+  border-color: var(--gold);
+}
+
+/* Отдельная заметная кнопка «Все неподтверждённые» */
+.unconfirmed-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid #c26a2c;
+  background: color-mix(in srgb, #c26a2c 14%, var(--surface));
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.unconfirmed-open-btn:hover {
+  background: color-mix(in srgb, #c26a2c 24%, var(--surface));
+}
+.unconfirmed-open-btn:active {
+  transform: scale(0.98);
+}
+.unconfirmed-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #b54708;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* Панель «Сверка и аудит» */
+.cmp-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 18px;
+}
+.cmp-hero h1 {
+  margin: 0 0 6px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+.cmp-hero p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 72ch;
+}
+.cmp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.cmp-kpi {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.cmp-kpi-val {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.cmp-kpi-val.ok {
+  color: #166534;
+}
+[data-theme="dark"] .cmp-kpi-val.ok {
+  color: #86efac;
+}
+.cmp-kpi-val.warn {
+  color: #b45309;
+}
+[data-theme="dark"] .cmp-kpi-val.warn {
+  color: #fcd34d;
+}
+.cmp-kpi-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.cmp-kpi-diff {
+  font-size: 0.74rem;
+  font-weight: 600;
+  margin-top: 5px;
+  color: var(--gold);
+}
+
+.cmp-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 18px;
+}
+.cmp-card h2 {
+  margin: 0 0 10px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+}
+.cmp-card-sub {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.cmp-table-wrap {
+  overflow-x: auto;
+}
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.cmp-table th,
+.cmp-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.cmp-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.cmp-table code {
+  font-size: 0.8rem;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.cmp-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmp-badge.ok {
+  background: #dcfce7;
+  color: #166534;
+}
+.cmp-badge.warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+.cmp-badge.cand {
+  background: #ffedd5;
+  color: #9a3412;
+}
+.cmp-badge.ext {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+.cmp-badge.info {
+  background: #e0f2fe;
+  color: #075985;
+}
+[data-theme="dark"] .cmp-badge.ok { background: #14532d; color: #bbf7d0; }
+[data-theme="dark"] .cmp-badge.warn { background: #78350f; color: #fde68a; }
+[data-theme="dark"] .cmp-badge.cand { background: #7c2d12; color: #fed7aa; }
+[data-theme="dark"] .cmp-badge.ext { background: #581c87; color: #e9d5ff; }
+[data-theme="dark"] .cmp-badge.info { background: #0c4a6e; color: #bae6fd; }
+
+.cmp-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.cmp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cmp-chip.active {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 20%, var(--surface));
+}
+
+.cmp-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+.cmp-doc-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--ink) 2%, var(--surface));
+  color: var(--ink);
+  text-decoration: none;
+}
+.cmp-doc-link:hover {
+  border-color: var(--gold);
+}
+.cmp-doc-link strong {
+  font-size: 0.9rem;
+}
+.cmp-doc-link span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Модальное окно «Все неподтверждённые родственники» */
+.unconfirmed-dialog {
+  max-width: 960px;
+  width: min(960px, 96vw);
+}
+.unconfirmed-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, #c26a2c 40%, var(--border));
+  background: color-mix(in srgb, #c26a2c 8%, var(--surface));
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+}
+.unc-reason {
+  font-size: 0.77rem;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.35;
+}

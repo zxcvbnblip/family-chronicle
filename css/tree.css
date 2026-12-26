@@ -1,0 +1,1266 @@
+/* ==========================================================================
+   ИНТЕРАКТИВНАЯ КАРТА ДРЕВА V2:
+   - Планарная семейная раскладка (супруги рядом 36px с 💍)
+   - Живая подсветка семьи при наведении / выборе (Spotlight)
+   - Умная панель связей сверху + закреплённая линейка поколений слева
+   - HTML-карточки гибкой высоты без обрезки ФИО, дат и сёл
+   ========================================================================== */
+.tree-toolbar {
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.72rem 1rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tree-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tree-heading-group {
+  min-width: 0;
+}
+
+.tree-view-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  line-height: 1.1;
+}
+
+.tree-view-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.tree-mode-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.relatives-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.88rem;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.relatives-menu-btn:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 20%, var(--bg-elevated));
+}
+
+.sector-chip.chip-gold {
+  border-color: color-mix(in srgb, var(--gold) 65%, var(--border-strong));
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg-elevated));
+  color: var(--ink);
+}
+
+.sector-chip.chip-special {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 0.36rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.seg-btn[aria-selected="true"] {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.candidate-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.82rem;
+  border-radius: 999px;
+  border: 1.5px dashed var(--warn-border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.candidate-toggle[aria-pressed="true"] {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+  color: var(--warn);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 18%, transparent);
+}
+
+.cand-state {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.candidate-toggle[aria-pressed="true"] .cand-state {
+  background: var(--warn);
+  color: #fffdf8;
+}
+
+.external-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.82rem;
+  border-radius: 999px;
+  border: 1.5px dashed var(--ext-border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.external-toggle[aria-pressed="true"] {
+  background: var(--ext-bg);
+  border-color: var(--ext);
+  color: var(--ext);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ext) 18%, transparent);
+}
+
+.ext-state {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.external-toggle[aria-pressed="true"] .ext-state {
+  background: var(--ext);
+  color: #fffdf8;
+}
+
+.sector-chips-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.sector-chips-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.sector-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.sector-chip:hover,
+.sector-chip.active {
+  border-color: var(--chip-color, var(--accent));
+  background: color-mix(in srgb, var(--chip-color, var(--accent)) 12%, var(--bg-elevated));
+  color: var(--ink);
+}
+
+.sector-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--chip-color, var(--accent));
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ХОЛСТ ДРЕВА + УМНАЯ ПАНЕЛЬ СВЯЗЕЙ + ЗАКРЕПЛЁННАЯ ЛИНЕЙКА ПОКОЛЕНИЙ
+   ========================================================================== */
+.tree-canvas-shell {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: clamp(500px, calc(100dvh - 224px), 860px);
+  min-height: 460px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-canvas);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-canvas-shell:fullscreen {
+  height: 100dvh;
+  border: 0;
+}
+
+/* Умная панель связей НАД холстом (строго фиксированной высоты 46px без GPU mask-image и без contain:strict — никогда не пропадает!) */
+.spotlight-bar {
+  position: relative;
+  flex: 0 0 46px;
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+  max-height: 46px;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  overflow: hidden;
+}
+
+.spotlight-bar.is-active {
+  background: color-mix(in srgb, var(--gold-bg) 42%, var(--bg-elevated));
+  border-bottom-color: var(--gold-border);
+}
+
+.tree-workspace {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.spotlight-hint {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  padding-right: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sb-main::-webkit-scrollbar {
+  display: none;
+}
+
+.sb-title {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42rem;
+  white-space: nowrap;
+}
+
+.sb-sub {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.sb-chips {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.32rem;
+  flex: 0 0 auto;
+}
+
+.sb-chip {
+  flex: 0 0 auto;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.14rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.sb-chip.sb-parent { border-color: var(--ok-border); background: var(--ok-bg); }
+.sb-chip.sb-spouse { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-soft); }
+.sb-chip.sb-sibling { border-color: var(--gold-border); background: var(--gold-bg); }
+.sb-chip.sb-child { border-color: var(--vgd-border); background: var(--vgd-bg); }
+
+.sb-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.sb-btn {
+  padding: 0.3rem 0.62rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sb-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Отдельная левая колонка линейки поколений (никогда не налезает на карточки!) */
+.pinned-ruler {
+  position: relative;
+  flex: 0 0 104px;
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border);
+  z-index: 16;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pinned-ruler-pill {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  width: 92px;
+  padding: 0.28rem 0.44rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.pr-short {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.pr-sub {
+  display: block;
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+  line-height: 1.15;
+  margin-top: 1px;
+}
+
+.tree-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  contain: layout size;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--bg-canvas);
+}
+
+.tree-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.tree-viewport.is-dragging .tree-nodes-layer {
+  pointer-events: none;
+}
+
+/* ВАЖНО: Никаких will-change: transform или translateZ(0) на гигантском холсте 13188x4283!
+   Иначе Chromium резервирует >1.5 ГБ GPU-тайлов в масштабе 1.0x DPR и выбрасывает шапку/панель из памяти! */
+.tree-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.tree-bands-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gen-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.gen-band.alt {
+  background: var(--bg-band-alt);
+}
+
+/* ==========================================================================
+   ИЕРАРХИЯ ЛИНИЙ (ЕДИНЫЙ RASTER-СЛОЙ ВЬЮПОРТА БЕЗ ВЗРЫВА GPU-ТЕКСТУР)
+   ========================================================================== */
+.tree-edges-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Мягкая вуаль приглушения фона (без отдельного 13188x4283 GPU-слоя и без резкого провала в чёрный) */
+.spotlight-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: none;
+  background: var(--scrim-bg, rgba(242, 234, 220, 0.66));
+  pointer-events: none;
+}
+
+.tree-stage.has-spotlight .spotlight-scrim {
+  display: block;
+}
+
+/* Отдельный лёгкий слой SVG, обрезанный ровно по габаритам 4–12 линий выбранной семьи */
+.tree-edges-spotlight-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 11;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.edge-path {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.edge-direct {
+  stroke: color-mix(in srgb, var(--ink-muted) 88%, var(--gold));
+  stroke-width: 2.35;
+}
+
+.edge-collateral {
+  stroke: var(--border-strong);
+  stroke-width: 1.45;
+  opacity: 0.62;
+}
+
+.edge-marriage {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.edge-gold {
+  stroke: var(--gold-bright);
+  stroke-width: 3.1;
+}
+
+.edge-bio {
+  stroke: var(--sector-neklyudov);
+  stroke-width: 2.2;
+  stroke-dasharray: 6 5;
+}
+
+.edge-candidate {
+  stroke: var(--warn);
+  stroke-width: 1.9;
+  stroke-dasharray: 6 4;
+}
+
+.edge-external {
+  stroke: var(--ext);
+  stroke-width: 1.95;
+  stroke-dasharray: 7 4;
+}
+
+.edge-lineage {
+  stroke: var(--gold);
+  stroke-width: 2.25;
+  stroke-dasharray: 8 5;
+}
+
+/* ==========================================================================
+   HTML-КАРТОЧКИ (ГИБКАЯ ВЫСОТА, БЕЗ ОБРЕЗКИ) И SPOTLIGHT-ПОДСВЕТКА СЕМЬИ
+   ========================================================================== */
+.tree-nodes-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.marriage-ring {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--gold-border);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.edge-pill-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px dashed var(--sector-neklyudov);
+  color: var(--ink-secondary);
+  font-size: 0.67rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: var(--shadow-sm);
+}
+
+.edge-pill-label.edge-lineage-pill {
+  border-color: var(--gold-border);
+  color: var(--ink);
+}
+
+.edge-count-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.08rem 0.44rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: var(--shadow-sm);
+}
+
+.person-card {
+  position: absolute;
+  width: 218px;
+  height: auto;
+  padding: 0.55rem 0.66rem 0.6rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--card-accent, var(--accent));
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  cursor: pointer;
+  z-index: 3;
+  contain: style;
+  overflow: visible;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* На отдалённом масштабе убираем тени и градиенты у 285 карточек для мгновенного рендера */
+.tree-stage.is-zoomed-out .person-card,
+.tree-stage.is-zoomed-out .marriage-ring,
+.tree-stage.is-zoomed-out .edge-count-pill,
+.tree-stage.is-zoomed-out .edge-pill-label {
+  box-shadow: none;
+}
+
+.tree-stage.is-zoomed-out .person-card.is-root,
+.tree-stage.is-zoomed-out .person-card.is-gold {
+  background: var(--gold-bg);
+}
+
+/* НИКОГДА не поднимаем z-index на :hover выше .spotlight-scrim (z:9), чтобы не вызывать пересчёт слоёв при проходе мыши! */
+.person-card:hover {
+  border-color: var(--card-accent, var(--accent));
+}
+
+.person-card.is-collateral {
+  background: color-mix(in srgb, var(--bg-elevated) 88%, var(--bg-subtle));
+}
+
+.person-card.is-root {
+  border-width: 2px;
+  border-color: var(--gold);
+  border-left-width: 5px;
+  background: linear-gradient(180deg, var(--gold-bg) 0%, var(--bg-elevated) 55%);
+}
+
+.person-card.is-gold {
+  border: 2px solid var(--gold-border);
+  border-left-width: 5px;
+  background: linear-gradient(180deg, var(--gold-bg) 0%, var(--bg-elevated) 75%);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 24%, transparent);
+}
+
+.person-card.is-gap {
+  border-style: dashed;
+  border-color: var(--gap-border);
+  background: var(--gap-bg);
+}
+
+.person-card.is-candidate {
+  border: 2px dashed var(--warn-border);
+  border-left: 4px dashed var(--warn);
+  background: var(--warn-bg);
+}
+
+.person-card.is-external {
+  border: 2px dashed var(--ext-border);
+  border-left: 4px dashed var(--ext);
+  background: var(--ext-bg);
+}
+
+/* Плавающая цветная бирка роли при подсветке семьи (читаема даже на отдалённом масштабе!) */
+.spot-role-tag {
+  position: absolute;
+  top: -11px;
+  right: 8px;
+  padding: 0.08rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  display: none;
+  pointer-events: none;
+  transform: scale(var(--spot-tag-scale, 1));
+  transform-origin: bottom right;
+}
+
+/* РЕЖИМ SPOTLIGHT: поверх .spotlight-scrim (z:9) и overlay SVG (z:11) поднимаются ТОЛЬКО 4–8 карточек семьи (без translateZ!) */
+.tree-stage.has-spotlight .person-card.spot-self,
+.tree-stage.has-spotlight .person-card.spot-parent,
+.tree-stage.has-spotlight .person-card.spot-spouse,
+.tree-stage.has-spotlight .person-card.spot-sibling,
+.tree-stage.has-spotlight .person-card.spot-child,
+.tree-stage.has-spotlight .person-card.spot-lineage,
+.tree-stage.has-spotlight .person-card.spot-cand {
+  z-index: 13;
+}
+
+.tree-stage.has-spotlight .person-card.spot-self {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 3px var(--gold-bright), var(--shadow-md);
+  z-index: 15;
+}
+.tree-stage.has-spotlight .person-card.spot-self .spot-role-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: #1a1206;
+}
+
+.tree-stage.has-spotlight .person-card.spot-parent {
+  border-color: var(--ok);
+  box-shadow: 0 0 0 2.5px var(--ok);
+}
+.tree-stage.has-spotlight .person-card.spot-parent .spot-role-tag {
+  display: inline-block;
+  background: var(--ok);
+  color: #fffdf8;
+}
+
+.tree-stage.has-spotlight .person-card.spot-spouse {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2.5px var(--accent);
+}
+.tree-stage.has-spotlight .person-card.spot-spouse .spot-role-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tree-stage.has-spotlight .person-card.spot-sibling {
+  border-color: var(--gold-border);
+  box-shadow: 0 0 0 2px var(--gold-border);
+}
+.tree-stage.has-spotlight .person-card.spot-sibling .spot-role-tag {
+  display: inline-block;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  color: var(--ink);
+}
+
+.tree-stage.has-spotlight .person-card.spot-child {
+  border-color: var(--vgd);
+  box-shadow: 0 0 0 2.5px var(--vgd);
+}
+.tree-stage.has-spotlight .person-card.spot-child .spot-role-tag {
+  display: inline-block;
+  background: var(--vgd);
+  color: #fffdf8;
+}
+
+.tree-stage.has-spotlight .person-card.spot-lineage {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2.5px var(--gold);
+}
+.tree-stage.has-spotlight .person-card.spot-lineage .spot-role-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: #1a1206;
+}
+
+.tree-stage.has-spotlight .person-card.spot-cand {
+  border-color: var(--warn);
+  box-shadow: 0 0 0 2px var(--warn);
+}
+.tree-stage.has-spotlight .person-card.spot-cand .spot-role-tag {
+  display: inline-block;
+  background: var(--warn);
+  color: #fffdf8;
+}
+
+.tree-stage.has-spotlight .person-card.spot-ext {
+  border-color: var(--ext);
+  box-shadow: 0 0 0 2px var(--ext);
+}
+.tree-stage.has-spotlight .person-card.spot-ext .spot-role-tag {
+  display: inline-block;
+  background: var(--ext);
+  color: #fffdf8;
+}
+
+/* Яркие линии семьи в отдельном overlay SVG (толщина адаптируется под отдаление!) */
+.tree-edges-spotlight-svg .spot-edge-line {
+  fill: none;
+  stroke: var(--gold-bright);
+  stroke-width: calc(3.2 * var(--spot-edge-scale, 1));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tree-edges-spotlight-svg .spot-edge-line.is-marriage {
+  stroke: var(--accent);
+  stroke-width: calc(3.6 * var(--spot-edge-scale, 1));
+}
+
+.tree-edges-spotlight-svg .spot-edge-line.is-bio {
+  stroke: var(--sector-neklyudov);
+  stroke-dasharray: 8 5;
+}
+
+.tree-edges-spotlight-svg .spot-edge-line.is-lineage {
+  stroke: var(--gold-bright);
+  stroke-dasharray: 9 5;
+}
+
+.tree-edges-spotlight-svg .spot-edge-line.is-cand {
+  stroke: var(--warn);
+  stroke-dasharray: 8 5;
+}
+
+.tree-edges-spotlight-svg .spot-edge-line.is-external {
+  stroke: var(--ext);
+  stroke-dasharray: 8 5;
+}
+
+.tree-stage.has-spotlight .is-spot-decor {
+  border-color: var(--gold-bright);
+  color: var(--ink);
+  z-index: 14;
+}
+
+.person-card.is-highlighted {
+  z-index: 15;
+  animation: pulseHalo 1.2s ease-out 2;
+}
+
+@keyframes pulseHalo {
+  0% { box-shadow: 0 0 0 2px var(--gold-bright), 0 0 0 0 color-mix(in srgb, var(--gold) 65%, transparent); }
+  70% { box-shadow: 0 0 0 5px var(--gold-bright), 0 0 0 16px transparent; }
+  100% { box-shadow: 0 0 0 3px var(--gold-bright), var(--shadow-md); }
+}
+
+/* НУЛЕВОЙ СДВИГ ПРИ СКРЫТИИ КАНДИДАТОВ И ВЕТКИ FS НА ДРЕВЕ 2 (без остаточных transition-слоёв) */
+.tree-stage.hide-candidates .is-candidate,
+.tree-stage.hide-candidates .edge-candidate,
+.tree-stage.hide-candidates .marriage-ring.is-candidate-ring,
+.tree-stage.hide-external .is-external,
+.tree-stage.hide-external .edge-external,
+.tree-stage.hide-external .marriage-ring.is-external-ring {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.card-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  margin-bottom: 0.22rem;
+}
+
+.card-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  flex-shrink: 0;
+}
+
+.card-gen-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--card-accent, var(--ink-muted));
+  line-height: 1.2;
+}
+
+.card-status-dot {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.08rem 0.36rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  line-height: 1.25;
+}
+
+.card-spot-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-size: 0.68rem;
+  line-height: 1;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-spot-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+}
+
+.card-name {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.26;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.card-dates {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-secondary);
+  margin-bottom: 0.14rem;
+}
+
+.card-place {
+  font-size: 0.71rem;
+  line-height: 1.28;
+  color: var(--ink-muted);
+}
+
+.card-badge {
+  display: inline-block;
+  margin-top: 0.28rem;
+  padding: 0.12rem 0.42rem;
+  border-radius: 6px;
+  font-size: 0.67rem;
+  font-weight: 600;
+  line-height: 1.25;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  color: var(--ink);
+}
+
+.card-badge.mil {
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--accent);
+}
+
+/* Плавающие контролы камеры и легенда (без тяжёлого backdrop-filter для 60 FPS) */
+.canvas-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem;
+  background: color-mix(in srgb, var(--bg-elevated) 97%, var(--bg));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.ctrl-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.ctrl-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.ctrl-wide {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0 0.62rem;
+}
+
+.ctrl-zoom-readout {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  min-width: 40px;
+  text-align: center;
+}
+
+.canvas-legend {
+  position: absolute;
+  left: 116px;
+  bottom: 12px;
+  z-index: 20;
+  max-width: min(320px, calc(100vw - 24px));
+  background: color-mix(in srgb, var(--bg-elevated) 97%, var(--bg));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: 0.76rem;
+}
+
+.canvas-legend summary {
+  list-style: none;
+  padding: 0.45rem 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.canvas-legend summary::before {
+  content: "▸";
+  font-size: 0.78rem;
+  transition: transform 0.2s;
+}
+
+.canvas-legend[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.legend-body {
+  padding: 0.2rem 0.75rem 0.65rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  color: var(--ink-secondary);
+}
+
+.lg-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1.5px solid transparent;
+}
+
+.lg-confirmed { background: var(--ok-bg); border-color: var(--ok); }
+.lg-vgd { background: var(--vgd-bg); border-color: var(--vgd); }
+.lg-family { background: var(--fam-bg); border-color: var(--fam); }
+.lg-gold { background: var(--gold-bg); border-color: var(--gold-border); }
+.lg-cand { background: var(--warn-bg); border-color: var(--warn); border-style: dashed; }
+.lg-external { background: var(--ext-bg); border-color: var(--ext); border-style: dashed; }
+.status-external { background: var(--ext-bg); color: var(--ext); border-color: var(--ext-border); }
+
+.lg-line {
+  width: 16px;
+  height: 0;
+  border-top: 2px dashed var(--sector-neklyudov);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   РЕЖИМ «ПО ПОЛОЧКАМ»
+   ========================================================================== */
+.tree-shelf-view {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 3rem;
+}
+
+.shelf-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+  padding: 0.65rem 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.shelf-gen-group {
+  margin-bottom: 1.35rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.shelf-gen-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.shelf-gen-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.shelf-gen-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.shelf-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 0.7rem;
+  padding: 0.85rem;
+}
+
+.shelf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.72rem 0.82rem;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--card-accent, var(--accent));
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.shelf-card:hover {
+  border-color: var(--card-accent, var(--accent));
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.shelf-card.is-gold {
+  background: var(--gold-bg);
+  border-color: var(--gold-border);
+}
+
+.shelf-card.is-candidate {
+  background: var(--warn-bg);
+  border: 1.5px dashed var(--warn-border);
+  border-left: 4px dashed var(--warn);
+}
+
+.shelf-card.is-external {
+  background: var(--ext-bg);
+  border: 1.5px dashed var(--ext-border);
+  border-left: 4px dashed var(--ext);
+}
+
+.shelf-card-actions {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.shelf-mini-btn {
+  padding: 0.26rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.shelf-mini-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .tree-toolbar {
+    padding: 0.55rem 0.75rem 0.45rem;
+    gap: 0.42rem;
+  }
+
+  .sector-chips-bar {
+    padding-right: 1.5rem;
+    mask-image: linear-gradient(to right, black calc(100% - 22px), transparent);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 22px), transparent);
+  }
+
+  .tree-canvas-shell {
+    height: clamp(320px, calc(100dvh - 376px), 470px);
+    min-height: 320px;
+  }
+
+  .relatives-menu-btn {
+    padding: 0.34rem 0.68rem;
+    font-size: 0.78rem;
+  }
+
+  .pinned-ruler {
+    display: none;
+  }
+
+  .spotlight-bar {
+    flex: 0 0 42px;
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+    padding: 0 0.65rem;
+    font-size: 0.72rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .spotlight-hint {
+    font-size: 0.71rem;
+  }
+
+  .canvas-controls {
+    right: 8px;
+    bottom: 8px;
+    gap: 0.22rem;
+    padding: 0.26rem;
+    flex-wrap: nowrap;
+    max-width: calc(100vw - 16px);
+  }
+
+  .ctrl-btn {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .ctrl-wide {
+    padding: 0 0.44rem;
+    font-size: 0.72rem;
+  }
+
+  .ctrl-zoom-readout {
+    display: none;
+  }
+
+  .canvas-legend {
+    left: 8px;
+    bottom: 50px;
+  }
+
+  .shelf-cards-grid {
+    grid-template-columns: 1fr;
+    padding: 0.65rem;
+  }
+}
