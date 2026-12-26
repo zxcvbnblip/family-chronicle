@@ -298,3 +298,130 @@
   margin-top: 3px;
   line-height: 1.35;
 }
+
+/* === Компактный верх для максимума места под древо (dist build) === */
+.compare-banner {
+  padding: 4px 14px;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  gap: 6px 12px;
+}
+.compare-banner .compare-pill-link {
+  padding: 2px 9px;
+  font-size: 0.74rem;
+}
+
+.header-top {
+  padding-top: 0.36rem !important;
+  padding-bottom: 0.32rem !important;
+}
+
+.tree-toolbar {
+  padding: 0.34rem 0.9rem 0.36rem !important;
+  gap: 0.3rem !important;
+}
+.tree-toolbar-row {
+  gap: 0.45rem 0.75rem !important;
+  flex-wrap: nowrap;
+}
+.tree-heading-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.tree-view-title {
+  font-size: clamp(1.12rem, 1.8vw, 1.38rem) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap;
+  margin: 0 !important;
+}
+.tree-view-subtitle {
+  margin: 0 !important;
+  font-size: 0.75rem !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tree-mode-controls {
+  gap: 0.36rem !important;
+  flex-wrap: nowrap;
+  flex: none;
+}
+.tree-mode-controls .segmented {
+  padding: 2px !important;
+}
+.tree-mode-controls .seg-btn {
+  padding: 0.24rem 0.62rem !important;
+  font-size: 0.75rem !important;
+}
+.tree-mode-controls .candidate-toggle,
+.tree-mode-controls .external-toggle {
+  padding: 0.26rem 0.62rem !important;
+  font-size: 0.75rem !important;
+  gap: 0.3rem !important;
+  white-space: nowrap;
+}
+.tree-mode-controls .cand-state,
+.tree-mode-controls .ext-state {
+  font-size: 0.66rem !important;
+  padding: 0.05rem 0.34rem !important;
+}
+.tree-mode-controls .unconfirmed-open-btn,
+.tree-mode-controls .relatives-menu-btn {
+  padding: 0.26rem 0.66rem !important;
+  font-size: 0.76rem !important;
+}
+
+.sector-chips-bar {
+  gap: 0.28rem !important;
+  padding-bottom: 1px !important;
+}
+.sector-chip {
+  padding: 0.18rem 0.54rem !important;
+  font-size: 0.72rem !important;
+  gap: 0.28rem !important;
+}
+.sector-dot {
+  width: 7px !important;
+  height: 7px !important;
+}
+
+.tree-canvas-shell {
+  height: clamp(480px, calc(100dvh - 206px), 1020px) !important;
+}
+.spotlight-bar {
+  flex: 0 0 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 0.75rem !important;
+  font-size: 0.76rem !important;
+}
+
+/* На широких экранах не дублируем кнопки, которые уже есть прямо над нами в шапке */
+@media (min-width: 900px) {
+  #toolbar-unconfirmed-btn,
+  #relatives-menu-btn {
+    display: none !important;
+  }
+}
+
+/* На планшетах и телефонах разрешаем аккуратный перенос и ужимаем подзаголовок */
+@media (max-width: 1180px) {
+  .tree-view-subtitle {
+    display: none;
+  }
+}
+@media (max-width: 899px) {
+  .tree-toolbar-row {
+    flex-wrap: wrap;
+  }
+  .tree-mode-controls {
+    flex-wrap: wrap;
+  }
+  .tree-canvas-shell {
+    height: clamp(460px, calc(100dvh - 210px), 860px) !important;
+  }
+}
