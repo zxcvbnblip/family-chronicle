@@ -1160,7 +1160,8 @@
         { label: 'Скан венчания № 10 от 21.01.1913 ст. ст. (ЦГА УР ф. 344 оп. 1 д. 153, FS DGS 007479069_005_M99K-RVG, кадр 71, X44V-P8NC)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QS7-L9ZJ-CC9X?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AX44V-P8NC&action=view&cc=5000174&lang=ru' },
         { label: 'Скан МК 1911, № 22м (Иоанн, 27.01.1911, X44N-5S7J)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QSQ-G9ZJ-CZ4V?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AX44N-5S7J&action=view&cc=5000174&lang=ru' },
         { label: 'Скан МК 1913, № 110м / № 171м (Феодор, 08.07–21.12.1913, X44N-G4J9 / X44V-D4XR)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QS7-99ZJ-CH2S?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AX44V-D4XR&action=view&cc=5000174&lang=ru' },
-        { label: 'Скан МК 1912, № 14м (кандидат в отцы Пётр Максимов, д. Атабаева, 77 л., X44V-D4N5)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QS7-99ZJ-CHX3?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AX44V-D4N5&action=view&cc=5000174&lang=ru' }
+        { label: 'Скан МК 1912, № 14м (кандидат в отцы Пётр Максимов, д. Атабаева, 77 л., X44V-D4N5)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QS7-99ZJ-CHX3?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AX44V-D4N5&action=view&cc=5000174&lang=ru' },
+        { label: 'ИВ с. Данилово 1865 г., д. Атабаева (FS DGS 007485046, к. 570_L, 630_R–632_R): Пётр Максимов пока не выявлен (остались к. 627 и дв. 428)' }
       ]
     },
     {
