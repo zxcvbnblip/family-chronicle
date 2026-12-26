@@ -462,18 +462,21 @@
   pointer-events: none;
 }
 
-/* Мягкая вуаль приглушения фона (без отдельного 13188x4283 GPU-слоя и без резкого провала в чёрный) */
+/* Мягкая вуаль приглушения фона (размер ограничивается видимым вьюпортом в JS для 60 FPS!) */
 .spotlight-scrim {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
   z-index: 9;
-  display: none;
+  visibility: hidden;
   background: var(--scrim-bg, rgba(242, 234, 220, 0.66));
   pointer-events: none;
 }
 
 .tree-stage.has-spotlight .spotlight-scrim {
-  display: block;
+  visibility: visible;
 }
 
 /* Отдельный лёгкий слой SVG, обрезанный ровно по габаритам 4–12 линий выбранной семьи */
@@ -703,7 +706,8 @@
 .tree-stage.has-spotlight .person-card.spot-sibling,
 .tree-stage.has-spotlight .person-card.spot-child,
 .tree-stage.has-spotlight .person-card.spot-lineage,
-.tree-stage.has-spotlight .person-card.spot-cand {
+.tree-stage.has-spotlight .person-card.spot-cand,
+.tree-stage.has-spotlight .person-card.spot-ext {
   z-index: 13;
 }
 

@@ -22,6 +22,7 @@
   const bandsLayer = document.getElementById('tree-bands-layer');
   const edgesSvg = document.getElementById('tree-edges-svg');
   const spotEdgesSvg = document.getElementById('tree-edges-spotlight-svg');
+  const spotScrim = stage ? stage.querySelector('.spotlight-scrim') : null;
   const nodesLayer = document.getElementById('tree-nodes-layer');
   const pinnedRuler = document.getElementById('pinned-ruler');
   const spotlightBar = document.getElementById('spotlight-bar');
@@ -30,7 +31,7 @@
   const canvasShell = document.getElementById('tree-canvas-shell');
   const shelfView = document.getElementById('tree-shelf-view');
 
-  const SPOT_CLASSES = ['spot-self', 'spot-parent', 'spot-spouse', 'spot-sibling', 'spot-child', 'spot-cand', 'spot-ext'];
+  const SPOT_CLASSES = ['spot-self', 'spot-parent', 'spot-spouse', 'spot-sibling', 'spot-child', 'spot-lineage', 'spot-cand', 'spot-ext'];
 
   const state = {
     activeTree: 'tree1',
@@ -497,7 +498,7 @@
       if (state.onOpenDossier) state.onOpenDossier(card.dataset.personId);
     });
 
-    const scheduleHoverForCard = function (id, clientX, clientY) {
+    const scheduleHoverForCard = function (id, clientX, clientY, forceDelay) {
       if (state.leaveTimer) {
         clearTimeout(state.leaveTimer);
         state.leaveTimer = null;
@@ -514,48 +515,53 @@
       state.lastHoverY = clientY;
       if (state.hoverTimer) clearTimeout(state.hoverTimer);
       state.pendingHoverId = id;
-      // Анти-строб: на мелком масштабе ждём короткой остановки курсора, чтобы пролёт мыши по карте не мигал;
-      // если подсветка уже открыта — перетекаем сразу на ту карточку, на которой остановился курсор (85мс), без гашения вуали!
-      let delay = 42;
-      if (state.scale < 0.55) {
-        delay = state.activeSpotlightId ? 85 : 120;
-      }
+      const waitQuiet = Math.max(0, state.interactionQuietUntil - performance.now());
+      const baseDelay = typeof forceDelay === 'number' ? forceDelay : (state.scale < 0.55 ? 48 : 28);
+      const delay = Math.max(baseDelay, Math.ceil(waitQuiet) + 12);
       state.hoverTimer = setTimeout(function () {
         state.hoverTimer = null;
+        const targetId = state.pendingHoverId;
         state.pendingHoverId = null;
-        if (state.lockedSpotlightId || state.isDragging || performance.now() < state.interactionQuietUntil) return;
-        state.hoverSpotlightId = id;
-        applySpotlight(id, false);
+        if (!targetId || state.lockedSpotlightId || state.isDragging) return;
+        if (performance.now() < state.interactionQuietUntil) {
+          scheduleHoverForCard(targetId, state.lastHoverX, state.lastHoverY, 24);
+          return;
+        }
+        state.hoverSpotlightId = targetId;
+        applySpotlight(targetId, false);
       }, delay);
     };
 
     nodesLayer.addEventListener('pointerover', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      if (state.lockedSpotlightId || state.isDragging || performance.now() < state.interactionQuietUntil) return;
+      if (e.pointerType === 'touch') return;
+      if (state.lockedSpotlightId || state.isDragging) return;
       const card = e.target.closest('.person-card');
       if (!card) return;
       const id = card.dataset.personId;
-      if (!id) return;
-      if (id === state.pendingHoverId) return;
+      if (!id || id === state.pendingHoverId) return;
       scheduleHoverForCard(id, e.clientX, e.clientY);
     });
 
     nodesLayer.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      if (!state.pendingHoverId || state.scale >= 0.55) return;
-      // На мелком масштабе пока мышь быстро движется (>6px) — откладываем переключение до остановки курсора
-      if (Math.hypot(e.clientX - state.lastHoverX, e.clientY - state.lastHoverY) > 6) {
-        scheduleHoverForCard(state.pendingHoverId, e.clientX, e.clientY);
-      }
+      if (e.pointerType === 'touch') return;
+      state.lastHoverX = e.clientX;
+      state.lastHoverY = e.clientY;
+      // Не сбрасываем таймер при движении внутри одной карточки — иначе на мелком масштабе выделение не срабатывало!
+      if (state.lockedSpotlightId || state.isDragging || state.pendingHoverId) return;
+      const card = e.target.closest('.person-card');
+      if (!card) return;
+      const id = card.dataset.personId;
+      if (!id || (id === state.activeSpotlightId && !state.activeSpotlightLocked)) return;
+      scheduleHoverForCard(id, e.clientX, e.clientY);
     });
 
     nodesLayer.addEventListener('pointerout', function (e) {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType === 'touch') return;
       const card = e.target.closest('.person-card');
       if (!card) return;
       const nextCard = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.person-card') : null;
       if (nextCard === card) return;
-      if (state.hoverTimer) {
+      if (state.hoverTimer && (!nextCard || nextCard.dataset.personId !== state.pendingHoverId)) {
         clearTimeout(state.hoverTimer);
         state.hoverTimer = null;
         state.pendingHoverId = null;
@@ -563,13 +569,12 @@
       if (state.lockedSpotlightId) return;
       if (!nextCard && state.activeSpotlightId) {
         if (state.leaveTimer) clearTimeout(state.leaveTimer);
-        // Удерживаем вуаль 320мс при переходе курсора через коридор между карточками — ноль бликов и миганий!
         state.leaveTimer = setTimeout(function () {
           state.leaveTimer = null;
           if (!state.lockedSpotlightId && !state.pendingHoverId) {
             clearSpotlight(false);
           }
-        }, 320);
+        }, 160);
       }
     });
 
@@ -753,6 +758,7 @@
       }
     }
 
+    if (typeof syncViewportScrim === 'function') syncViewportScrim();
     stage.classList.add('has-spotlight');
     state.activeSpotlightId = personId;
     state.activeSpotlightLocked = lockedFlag;
@@ -1156,6 +1162,25 @@
     }
     updateZoomLod();
     updatePinnedRuler();
+    if (state.activeSpotlightId && typeof syncViewportScrim === 'function') {
+      syncViewportScrim();
+    }
+  }
+
+  function syncViewportScrim() {
+    if (!spotScrim) return;
+    const vw = state.viewportW || (viewport ? viewport.clientWidth : window.innerWidth) || 1200;
+    const vh = state.viewportH || (viewport ? viewport.clientHeight : window.innerHeight) || 700;
+    const s = Math.max(state.scale || 1, 0.08);
+    const pad = 40;
+    const left = (-state.tx / s) - pad;
+    const top = (-state.ty / s) - pad;
+    const width = (vw / s) + pad * 2;
+    const height = (vh / s) + pad * 2;
+    spotScrim.style.left = Math.floor(left) + 'px';
+    spotScrim.style.top = Math.floor(top) + 'px';
+    spotScrim.style.width = Math.ceil(width) + 'px';
+    spotScrim.style.height = Math.ceil(height) + 'px';
   }
 
   function animateCameraTo(targetTx, targetTy, targetScale, durationMs) {
